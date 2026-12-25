@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human-staging/L4H-20261225-215131-2D9B-NaturalNumberAddThenSubtract",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "786bea06d33561b8b14615141895fed0149949077a1e11a234176274b34e4dc1",
+      "source": {
+        "revision": "1f6dc16569b0d45e28aea5dca9d8d6b9e2db9217",
+        "path": "README.md",
+        "sha256": "025f213632377c9f372817bf81e8e726af803fe8e8290b50af41c6b5379c1839",
+        "authors": [
+          "Floris van Doorn",
+          "Leonardo de Moura"
+        ],
+        "locator": "Lean 4 v4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, src/Init/Data/Nat/Basic.lean, lines 994–997 and 1002–1004.",
+        "prior_credit": "The Lean standard library already proves this identity. The module credits Floris van Doorn and Leonardo de Moura. Nat.add_sub_cancel specializes cancellation of a common addend on both sides of subtraction. This is a formalization exercise and makes no priority claim."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that for all natural numbers $n,m$, we have $(n+m)-m=n$.",
+          "title": "Undoing addition by truncated subtraction on natural numbers",
+          "value": "Use induction on the added amount to show why adding and then subtracting it always restores the starting number, even though reversing the operations may lose information."
+        },
+        "zh": {
+          "statement": "证明任意自然数 $n,m$ 都满足 $(n+m)-m=n$。",
+          "title": "自然数加法与截断减法的相消律",
+          "value": "对增加的数量作归纳，说明先加后减总能还原自然数，交换顺序却可能丢失信息。"
+        }
+      }
+    }
+  }
 }
