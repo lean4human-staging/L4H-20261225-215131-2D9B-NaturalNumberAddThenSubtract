@@ -1,3 +1,19 @@
+# Undoing addition by truncated subtraction on natural numbers
+
+## Original statement
+
+Prove that for all natural numbers $n,m$, we have $(n+m)-m=n$.
+
+## Source or original work
+
+Floris van Doorn and Leonardo de Moura, Lean 4 v4.35.0, Init.Data.Nat.Basic, Nat.add_sub_cancel (lines 1002–1004).
+
+## Definitions and assumptions
+
+The natural numbers include zero. Subtraction is truncated at zero. No ordering between the two variables is assumed.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
