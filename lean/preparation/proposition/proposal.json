@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for all natural numbers $n,m$, we have $(n+m)-m=n$.",
+      "id": "nat-add-sub-cancel",
+      "lean_fragment": "∀ n m : Nat, (n + m) - m = n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-1f6dc16569b0d45e28aea5dca9d8d6b9e2db9217",
+  "reading": {
+    "en": {
+      "contribution": "This exercise restates the library theorem. Its proof writes the amount to be removed as zero plus that amount, then cancels a common addend from both inputs of the subtraction.",
+      "credit": "Lean 4 v4.35.0 already proves this identity as Nat.add_sub_cancel in Init.Data.Nat.Basic. The module credits Floris van Doorn and Leonardo de Moura.",
+      "motivation": "If you have two counters and remove five, natural number subtraction leaves zero. Adding five back gives five. What makes it safe to add five first and then remove five?",
+      "statement": "Prove that for all natural numbers $n,m$, we have $(n+m)-m=n$.",
+      "title": "Undoing addition by truncated subtraction on natural numbers"
+    },
+    "zh": {
+      "contribution": "本练习重述这条库定理。原证明把减数写成零加上这个数，再消去被减数和减数中共同的加数。",
+      "credit": "Lean 4 v4.35.0 在 Init.Data.Nat.Basic 中已用 Nat.add_sub_cancel 证明这个等式。该模块署名为 Floris van Doorn 和 Leonardo de Moura。",
+      "motivation": "只有两枚筹码时，按自然数的截断减法减去五，结果为零。再加五就变成了五。为什么先加五再减五却总能回到起点？",
+      "statement": "证明任意自然数 $n,m$ 都满足 $(n+m)-m=n$。",
+      "title": "自然数加法与截断减法的相消律"
+    }
+  },
+  "repository": "lean4human-staging/L4H-20261225-215131-2D9B-NaturalNumberAddThenSubtract",
+  "review_scope": {
+    "boundary_cases": "When m is zero, both operations leave n unchanged. When n is zero, the sum is m and m minus itself is zero. The statement also includes equal positive inputs and inputs with m greater than n.",
+    "correspondence": {
+      "conclusion": "Subtracting the second addend m from the sum n + m recovers the first addend n.",
+      "correspondence": "Both languages bind n and m universally and subtract m after forming the sum. The explicit parentheses in Target.lean give the same grouping as n + m - m in Nat.add_sub_cancel. Both sides have type Nat.",
+      "definitions": "Nat contains zero. Addition is ordinary natural number addition. Subtraction takes one predecessor for each unit removed, with the predecessor of zero equal to zero.",
+      "hypotheses": "The starting value n and the added amount m are arbitrary natural numbers. The sum n + m is always at least m, regardless of the order of n and m.",
+      "reviewer": "site-review-DXyoH-EjeCkP4d-sMgh-QFVd3WPKkGsHtKVFFsRvTAQ",
+      "scope": "The exercise covers Nat.add_sub_cancel at lines 1002–1004. The reverse order of operations in Nat.sub_add_cancel at lines 991–992 needs m ≤ n. That premise would exclude valid cases here.",
+      "source_statement": "Prove that for all natural numbers $n,m$, we have $(n+m)-m=n$."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines wishpool_target_prop using natural number addition, subtraction and equality. The existing proof in Lean 4 uses Nat.add_sub_add_right, Nat.zero_add and Nat.sub_zero. The proposition itself assumes no cancellation law.",
+    "domains": "Both inputs independently range over all natural numbers, including zero. The sum, the truncated difference and the result all belong to Nat.",
+    "nonvacuity": "Every pair is admissible. With n equal to two and m equal to five, the sum is seven and removing five leaves two.",
+    "preparer": "site-publication-1f6dc16569b0d45e28aea5dca9d8d6b9e2db9217",
+    "reviewer": "site-review-DXyoH-EjeCkP4d-sMgh-QFVd3WPKkGsHtKVFFsRvTAQ",
+    "source_sha256": "025f213632377c9f372817bf81e8e726af803fe8e8290b50af41c6b5379c1839",
+    "target_digest": "786bea06d33561b8b14615141895fed0149949077a1e11a234176274b34e4dc1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Floris van Doorn",
+      "Leonardo de Moura"
+    ],
+    "locator": "Lean 4 v4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, src/Init/Data/Nat/Basic.lean, lines 994–997 and 1002–1004.",
+    "path": "README.md",
+    "prior_credit": "The Lean standard library already proves this identity. The module credits Floris van Doorn and Leonardo de Moura. Nat.add_sub_cancel specializes cancellation of a common addend on both sides of subtraction. This is a formalization exercise and makes no priority claim.",
+    "revision": "1f6dc16569b0d45e28aea5dca9d8d6b9e2db9217",
+    "sha256": "025f213632377c9f372817bf81e8e726af803fe8e8290b50af41c6b5379c1839"
+  },
+  "source_digest": "025f213632377c9f372817bf81e8e726af803fe8e8290b50af41c6b5379c1839",
+  "sources": {
+    "README.md": {
+      "sha256": "025f213632377c9f372817bf81e8e726af803fe8e8290b50af41c6b5379c1839"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n m : Nat, (n + m) - m = n\n",
+    "state": "preparing",
+    "target_digest": "786bea06d33561b8b14615141895fed0149949077a1e11a234176274b34e4dc1"
+  },
+  "target_id": "proposition"
+}
