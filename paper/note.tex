@@ -1,0 +1,72 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={When does natural subtraction undo addition?},pdfauthor={Haobo Ma; The Omega Institute},pdfsubject={Truncated subtraction; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{When does natural subtraction undo addition?}
+\author{\href{https://orcid.org/0009-0008-4944-977X}{Haobo Ma}\\\small\texttt{@loning}
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{\small 26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Adding a natural number and then subtracting it always restores the input. Reversing the operations restores the input exactly when it was at least the amount removed. We give an induction for the first identity and describe the loss of information in the reverse order.
+\end{abstract}
+
+\section{Two orders of operation}
+Work in $\mathbb N=\{0,1,2,\ldots\}$. Subtraction stops at zero.
+For a fixed $m$, write $A_m(n)=n+m$ and $S_m(n)=n-m$.
+\begin{proposition}
+For all $n,m\in\mathbb N$, $S_m(A_m(n))=n$.
+\end{proposition}
+\begin{proof}
+Hold $n$ fixed and induct on $m$. For $m=0$ both maps are the identity.
+For the step, removing one successor from both inputs of a subtraction
+preserves the result. Hence
+\[
+ (n+(m+1))-(m+1)=((n+m)+1)-(m+1)=(n+m)-m=n.
+\]
+The last equality is the induction hypothesis. This includes $n=0$.
+\end{proof}
+For the reverse composition, if $n\ge m$, the subtraction is exact
+and adding $m$ gives $n$. If $n<m$, the subtraction gives zero and
+adding $m$ gives $m$. Thus $A_m(S_m(n))=\max(n,m)$. For example,
+$S_5(A_5(2))=2$ whereas $A_5(S_5(2))=5$.
+
+\section{Formal scope and credit}
+The \href{https://github.com/lean4human-staging/L4H-20261225-215131-2D9B-NaturalNumberAddThenSubtract/blob/1f6dc16569b0d45e28aea5dca9d8d6b9e2db9217/lean/targets/proposition/Target.lean}{Lean4Human target}
+covers only the proposition. Our Lean proof uses \texttt{Nat.succ\_sub\_succ}
+in the induction step. The result is already in
+\href{https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Data/Nat/Basic.lean\#L994-L1004}{Lean 4.35.0, \texttt{Init.Data.Nat.Basic}, lines 994--1004},
+a module by Floris van Doorn and Leonardo de Moura.
+Their \texttt{Nat.add\_sub\_cancel} specializes the more general
+$(n+m)-(k+m)=n-k$ at $k=0$.
+\smallskip
+
+\noindent\small Haobo Ma used Codex to formalize the induction and write this note.
+The Omega Institute's research workflow used Codex to check the source,
+the bilingual statement, the zero cases and the reverse composition.
+Ma is responsible for fidelity and \href{https://github.com/loning}{corrections}.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"When does natural subtraction undo addition?","abstract":"Adding a natural number and then subtracting it always restores the input. Reversing the operations restores the input exactly when it was at least the amount removed. We give an induction for the first identity and describe the loss of information in the reverse order.","authors":[{"given":"Haobo","family":"Ma","orcid":"0009-0008-4944-977X","contribution":"Used Codex to formalize the induction and write the note. Responsible for fidelity and corrections."}],"project_contribution":"Checked the source, the bilingual statement, the zero cases and the reverse order of the two operations.","ai_use":"Haobo Ma used Codex for formalization and drafting. A separate Codex session checked the bilingual statement and the source."}
