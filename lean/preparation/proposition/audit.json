@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At (0, 0) the result is zero. At (0, m) the difference is m minus itself. At (n, 0) the sum and the difference are n. For n = m the two copies of n in the sum leave one copy after subtraction.",
+      "clause": "nat-add-sub-cancel",
+      "conclusion": "The source expression n + m - m groups the addition first. Lean and both displayed equations subtract the second addend from this sum and equate the result to the first addend.",
+      "definitions": "In Init.Prelude, Nat.add recurses on its second argument. Nat.sub applies Nat.pred once for each successor in the subtrahend. Nat.pred returns zero at zero, which gives exactly the truncation stated in both languages.",
+      "dependencies": "At lines 994–997, Nat.add_sub_add_right proves (a + k) - (b + k) = a - b by induction on k. At zero the sums reduce to a and b. In the successor case Nat.succ_sub_succ_eq_sub removes both successors, giving the induction hypothesis. Taking a = n, k = m and b = 0 gives (n + m) - (0 + m) = n - 0. Nat.zero_add and Nat.sub_zero give the required equality.",
+      "hypotheses": "Neither variable needs to be positive. There is no comparison premise. Since m is a summand of n + m, the minuend is always large enough to remove m.",
+      "nonvacuity": "There is no antecedent that can fail. The pair (2, 5) gives (2 + 5) - 5 = 2 even though 5 exceeds 2. Reversing the operations gives (2 - 5) + 5 = 5, so the order matters.",
+      "quantifiers": "The two explicit parameters (n m : Nat) of Nat.add_sub_cancel become the two universal binders in wishpool_target_prop. The English and Chinese statements allow all ordered pairs.",
+      "scope_and_credit": "Lean 4 v4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, src/Init/Data/Nat/Basic.lean lines 1002–1004 contains the full proof. Line 4 credits Floris van Doorn and Leonardo de Moura as module authors. The sole reference correctly records a written-proof. The written-result registration and proved-in-source classification describe an existing theorem without a priority claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6da74056d911967dcae983c631517caac003304e369af6940652f8b2b2d8b91e",
+  "repository": "lean4human-staging/L4H-20261225-215131-2D9B-NaturalNumberAddThenSubtract",
+  "reviewer_operation": "site-review-DXyoH-EjeCkP4d-sMgh-QFVd3WPKkGsHtKVFFsRvTAQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source theorem gives one equality for two arbitrary natural numbers. The single clause covers both quantifiers, the order of the operations, the use of the same m in the sum and the subtraction, and equality with the original n. Both language versions specify zero and truncated subtraction and impose no comparison on the inputs. The cited proof specializes a general cancellation identity to this entire domain. No converse, separate existence claim or further subproblem is requested.",
+  "source_digest": "025f213632377c9f372817bf81e8e726af803fe8e8290b50af41c6b5379c1839",
+  "target_id": "proposition"
+}
